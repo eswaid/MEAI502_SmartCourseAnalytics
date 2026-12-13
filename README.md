@@ -163,4 +163,4 @@ Supervisor: Dr. Naila Marir, Effat University.
 
 ## Links
 
-Paper: _to be added_ | Slides: _to be added_ | Website: _to be added_
+Paper: _to be added_ | Slides: _to be added_ | Website: https://eswaid.github.io/MEAI502_SmartCourseAnalytics/
