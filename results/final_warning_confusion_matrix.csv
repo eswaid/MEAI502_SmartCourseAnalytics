@@ -1,0 +1,3 @@
+actual,predicted_low_rated,predicted_not_low_rated
+low_rated,87,28
+not_low_rated,33,315

@@ -1,0 +1,90 @@
+# Shared settings for all MEAI 502 notebooks (03b onward). Change here, not inside notebooks.
+seed: 42
+
+paths:
+  data_link: "ML502 DataSets (Drive link)"          # link to My Drive/ML502 Research Project/DataSets
+  main_file: "Coursera_reviews_with_course_metadata_EDA1.csv"   # in interim/
+
+split:
+  min_english_reviews: 40        # course eligibility
+  window_frac: 0.20              # early window = floor(0.20 * n) reviews per course
+  sensitivity_window_frac: 0.25  # sensitivity analysis
+  label_quantile: 0.25           # low-rated if later mean <= pooled 25th percentile (521 courses)
+  tie_break: "review_id"         # same-day reviews ordered by review_id
+
+cv:
+  n_folds: 5
+  folds_file: "interim/folds_463.csv"   # fixed; every model reuses it
+  inner_folds: 3                        # tuning and threshold choice inside each training fold
+  primary_metric: "average_precision"   # PR-AUC
+  threshold_rule: "maximise F1 on out-of-fold training predictions"
+
+grids:                           # identical for every feature set (M1, M2, M3, M4)
+  logreg:
+    C: [0.01, 0.1, 1, 10]
+  lightgbm:
+    learning_rate: 0.05
+    num_leaves: [7, 15, 31]
+    min_child_samples: [5, 10, 20]
+    n_estimators: [100, 200, 400]
+  random_forest:                 # added for Notebook 09 (third classical learner)
+    n_estimators: [200, 500]
+    max_depth: [null, 10]        # null = grow until leaves are pure
+    min_samples_leaf: [1, 5]
+    class_weight: balanced
+    n_jobs: 1
+
+tfidf:                           # M4 strong text baseline
+  min_df: 5
+  max_features: 20000
+  ngram_range: [1, 2]
+  sublinear_tf: true
+
+# Model 1 seed keywords, approved by Eman on 11 Dec 2026. Not tuned on gold_final.csv.
+aspect_seeds:
+  Course: [content, material, materials, topic, topics, module, modules, syllabus, curriculum, examples, readings, case, concepts, overview, structure]
+  Instructor: [instructor, teacher, professor, lecturer, teaching, explains, explained, explanation, taught, presenter, speaker, tutor]
+  Assessment: [quiz, quizzes, exam, exams, test, tests, assignment, assignments, grading, graded, grader, peer, review, project, certificate]
+  Technology: [video, videos, audio, sound, subtitles, platform, website, app, link, download, bug, error, notebook, software, browser]
+  Workload: [workload, hours, time, pace, fast, slow, long, short, heavy, demanding, difficult, easy, effort, deadline, weekly]
+model1:
+  w2v: {vector_size: 100, window: 5, min_count: 5, sg: 1, epochs: 5}
+  expand_top_k: 10
+  # CNN and self-training settings, fixed by Eman on 11 Dec 2026 before any gold-set result was seen.
+  cnn: {kernel_sizes: [3, 4, 5], n_filters: 100, dropout: 0.5, max_len: 60, fine_tune_embeddings: true,
+        optimizer: adam, lr: 0.001, batch_size: 256, epochs: 5, loss: binary_cross_entropy}
+  self_training: {max_rounds: 2, high: 0.9, low: 0.1, rule: "relabel: replace an aspect's label with the prediction when p >= high or p <= low; retrain from scratch"}
+  threshold: 0.5                 # aspect present if p >= 0.5; General = 1 when no aspect is present
+
+# Model 1 version 2 (Notebook 05b). Everything not listed here is taken from model1 above.
+# Fixed by Eman on 11 Dec 2026, AFTER the version 1 gold scores were seen (report this in the paper).
+model1_v2:
+  min_seed_similarity: 0.5       # keep an expanded word only if cosine similarity to its seed >= 0.5
+  word_masking: {prob: 0.8, replace_with: unknown_token,
+                 train: "each lexicon word occurrence hidden with prob 0.8, redrawn every batch",
+                 validation: "same rule, drawn once with seed 42 and kept fixed",
+                 prediction: "no masking"}
+  early_stopping: {val_frac: 0.10, split: by_course, monitor: "validation BCE loss on weak labels",
+                   patience: 1, max_epochs: 20, restore_best_weights: true}
+
+# Model 2, aspect sentiment (Notebook 06). Frozen by Eman on 11 Dec 2026, before any Model 2 gold result was seen.
+model2:
+  model_name: bert-base-uncased
+  training_data: "English reviews (detected_language en) of courses NOT in folds_463.csv"
+  star_labels: {1: Negative, 2: Negative, 3: Neutral, 5: Positive}   # 4 stars excluded
+  classes: [Negative, Neutral, Positive]
+  single_sentence_min: 2000      # use only single-sentence reviews if at least this many; else copy label to every sentence
+  positive_max_ratio: 3          # Positive downsampled to at most 3 x the largest other class (random, seed)
+  aspect_pairing: "each aspect whose seed keyword (aspect_seeds) the sentence contains, else general; Model 1 tokenizer"
+  input_format: "[CLS] sentence [SEP] aspect name in lower case [SEP]"
+  max_len: 128
+  max_epochs: 3
+  lr: 2.0e-5
+  batch_size: 16
+  weight_decay: 0.01             # AdamW; not applied to bias and LayerNorm weights
+  lr_schedule: "linear decay to 0, no warmup"
+  early_stopping: {val_frac: 0.10, split: by_course, monitor: "validation macro F1", patience: 1, restore_best_weights: true}
+  device: "mps if available, else cpu"
+  predict_on: "every early sentence and aspect pair where model1_aspect_predictions_first20_v2.csv marks the aspect present"
+  majority_baseline: "majority class of the training pairs after downsampling"
+  gold_eval: {main: "all gold pairs with gold aspect = 1", subset: "gold pairs where Model 1 v2 also marks the aspect present"}

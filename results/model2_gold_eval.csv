@@ -1,0 +1,17 @@
+scope,method,class,precision,recall,F1,support,predicted
+All gold pairs,BERT,Negative,0.8333,0.4167,0.5556,84,42
+All gold pairs,BERT,Neutral,0.3068,0.4737,0.3724,57,88
+All gold pairs,BERT,Positive,0.8794,0.9112,0.895,304,315
+All gold pairs,BERT,Macro,0.6732,0.6005,0.6077,445,445
+All gold pairs,Majority (Positive),Negative,0.0,0.0,0.0,84,0
+All gold pairs,Majority (Positive),Neutral,0.0,0.0,0.0,57,0
+All gold pairs,Majority (Positive),Positive,0.6831,1.0,0.8117,304,445
+All gold pairs,Majority (Positive),Macro,0.2277,0.3333,0.2706,445,445
+Model 1 v2 subset,BERT,Negative,0.8846,0.4259,0.575,54,26
+Model 1 v2 subset,BERT,Neutral,0.2,0.4,0.2667,25,50
+Model 1 v2 subset,BERT,Positive,0.8983,0.9138,0.906,174,177
+Model 1 v2 subset,BERT,Macro,0.661,0.5799,0.5825,253,253
+Model 1 v2 subset,Majority (Positive),Negative,0.0,0.0,0.0,54,0
+Model 1 v2 subset,Majority (Positive),Neutral,0.0,0.0,0.0,25,0
+Model 1 v2 subset,Majority (Positive),Positive,0.6877,1.0,0.815,174,253
+Model 1 v2 subset,Majority (Positive),Macro,0.2292,0.3333,0.2717,253,253

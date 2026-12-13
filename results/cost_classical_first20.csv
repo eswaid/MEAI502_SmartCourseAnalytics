@@ -1,0 +1,13 @@
+model,learner,n_outer_folds,size_KB_mean,size_KB_std,train_s_mean,train_s_std,infer_ms_per_100_mean,infer_ms_per_100_std,timing_note
+M1,LogReg,5,2.89921875,0.003744197170445492,0.0035638663975987583,0.001281627946804286,0.9511475615253071,0.03881796975295489,"best settings only, one fit per outer fold, single thread; inference = median of 5 calls"
+M1,LightGBM,5,124.88359375,43.76825156510219,0.006462599799851887,0.0027454840817115462,1.1340505186014567,0.049977573911163066,"best settings only, one fit per outer fold, single thread; inference = median of 5 calls"
+M1,RF,5,1252.9712890625,642.8063260212086,0.10317557499947724,0.05185831431134569,7.196955520573911,3.189897317497908,"best settings only, one fit per outer fold, single thread; inference = median of 5 calls"
+M2,LogReg,5,3.4462890625,0.0,0.003171700201346539,0.00017483119893822347,0.9704262145851039,0.029668775546504447,"best settings only, one fit per outer fold, single thread; inference = median of 5 calls"
+M2,LightGBM,5,174.20859375,100.20152156658693,0.008540532998449635,0.0031095643167721302,1.2018722923345277,0.05181328944848793,"best settings only, one fit per outer fold, single thread; inference = median of 5 calls"
+M2,RF,5,1384.3876953125,623.4442049863882,0.13578205820085715,0.05763209699461101,8.416669071186007,3.0599274432970978,"best settings only, one fit per outer fold, single thread; inference = median of 5 calls"
+M4,LogReg,5,999.0759765625,0.2875270996590284,1.0960640500008594,0.08519509043088046,155.2441405875071,49.36614474436198,"best settings only, one fit per outer fold, single thread; inference = median of 5 calls"
+M4,LightGBM,5,1839.730859375,350.768365165478,3.802073416601343,1.8492364319527221,156.65162279068713,48.77101014268465,"best settings only, one fit per outer fold, single thread; inference = median of 5 calls"
+M4,RF,5,3691.047265625,151.38148611995365,1.6096628918021452,0.10849101575155289,234.54715728629088,52.58208999479828,"best settings only, one fit per outer fold, single thread; inference = median of 5 calls"
+M3,LogReg,5,4.1513671875,0.0,0.0034701252006925642,0.00028080558121429806,1.0352034182626277,0.027721888566616098,"best settings only, one fit per outer fold, single thread; inference = median of 5 calls"
+M3,LightGBM,5,192.512109375,90.04304879548933,0.013749433400516865,0.00416645442475613,1.3119089659079195,0.13522015384325087,"best settings only, one fit per outer fold, single thread; inference = median of 5 calls"
+M3,RF,5,1324.7595703125,561.1186361079035,0.14872314159874805,0.06298284146562802,8.358905712151188,3.0343688711721186,"best settings only, one fit per outer fold, single thread; inference = median of 5 calls"

@@ -1,0 +1,24 @@
+feature,mean_abs_shap,block,rank_all,rank_aspect
+early_mean,1.0832609385841656,early_rating,1,
+early_share_5star,0.7160208764790473,early_rating,2,
+early_share_3star,0.45310804304123675,early_rating,3,
+m_Assessment,0.37047627749666623,aspect_m,4,1.0
+level_Not specified,0.32408523141814316,metadata,5,
+m_Course,0.2894084647469032,aspect_m,6,2.0
+early_sd,0.1735586029038494,early_rating,7,
+early_share_2star,0.17078016333199764,early_rating,8,
+m_Workload,0.16087725194562433,aspect_m,9,3.0
+n_modules,0.1393450297187993,metadata,10,
+duration_hours,0.11808188246125703,metadata,11,
+early_share_1star,0.1164713250554103,early_rating,12,
+m_Technology,0.1114768411526118,aspect_m,13,4.0
+s_Workload,0.10526507745518439,aspect_s,14,5.0
+early_share_4star,0.09859795072725629,early_rating,15,
+m_Instructor,0.09563813363532057,aspect_m,16,6.0
+s_Technology,0.09086362767127426,aspect_s,17,7.0
+s_Course,0.0880422582995965,aspect_s,18,8.0
+s_Assessment,0.07531785110283372,aspect_s,19,9.0
+s_Instructor,0.0642390908817883,aspect_s,20,10.0
+level_Beginner level,0.024257093085315408,metadata,21,
+level_Intermediate level,0.011202070407380605,metadata,22,
+level_Advanced level,0.00022831443645611422,metadata,23,

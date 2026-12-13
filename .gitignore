@@ -1,0 +1,33 @@
+# Environment and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+CLAUDE.md
+.claude/
+
+# Data: never commit raw, review-level or internal files
+ML502 DataSets (Drive link)
+data/*
+!data/splits/
+*.csv
+*.xlsx
+*.json
+*.sqlite
+*.gsheet
+*.gdoc
+
+# Allowed: course-level splits and metric files only
+!data/splits/folds_463.csv
+!data/splits/course_split_label_first20.csv
+!results/*.csv
+
+# Always private, wherever they are
+plans_evidence_internal.csv
+plans_key.csv
+gold_*
+*predictions*.csv
+Coursera_reviews*
+review_split_assignment*

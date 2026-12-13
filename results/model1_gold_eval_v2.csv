@@ -1,0 +1,22 @@
+method,aspect,precision,recall,F1,gold_pos,pred_pos,n_gold
+CNN v2 (self-trained),Course,0.7857,0.52,0.6258,275.0,182.0,600
+CNN v2 (self-trained),Instructor,0.5,0.6324,0.5584,68.0,86.0,600
+CNN v2 (self-trained),Assessment,0.5333,0.7442,0.6214,43.0,60.0,600
+CNN v2 (self-trained),Technology,0.3582,0.5333,0.4286,45.0,67.0,600
+CNN v2 (self-trained),Workload,0.1078,0.7857,0.1897,14.0,102.0,600
+CNN v2 (self-trained),General,0.6679,0.7716,0.716,232.0,268.0,600
+CNN v2 (self-trained),Macro (5 aspects),0.457,0.6431,0.4848,,,600
+Seed keywords,Course,0.7802,0.2582,0.388,275.0,91.0,600
+Seed keywords,Instructor,0.6111,0.4853,0.541,68.0,54.0,600
+Seed keywords,Assessment,0.7353,0.5814,0.6494,43.0,34.0,600
+Seed keywords,Technology,0.6786,0.4222,0.5205,45.0,28.0,600
+Seed keywords,Workload,0.1525,0.6429,0.2466,14.0,59.0,600
+Seed keywords,General,0.5179,0.8707,0.6495,232.0,390.0,600
+Seed keywords,Macro (5 aspects),0.5915,0.478,0.4691,,,600
+Expanded lexicon v2,Course,0.774,0.4982,0.6062,275.0,177.0,600
+Expanded lexicon v2,Instructor,0.5128,0.5882,0.5479,68.0,78.0,600
+Expanded lexicon v2,Assessment,0.5333,0.7442,0.6214,43.0,60.0,600
+Expanded lexicon v2,Technology,0.3692,0.5333,0.4364,45.0,65.0,600
+Expanded lexicon v2,Workload,0.1209,0.7857,0.2095,14.0,91.0,600
+Expanded lexicon v2,General,0.6548,0.7931,0.7173,232.0,281.0,600
+Expanded lexicon v2,Macro (5 aspects),0.4621,0.6299,0.4843,,,600

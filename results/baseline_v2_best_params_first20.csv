@@ -1,0 +1,31 @@
+model,learner,fold,best_params,inner_cv_PR_AUC
+M1,LogReg,0,"{""clf__C"": 10}",0.42506246768291517
+M1,LightGBM,0,"{""clf__min_child_samples"": 20, ""clf__n_estimators"": 100, ""clf__num_leaves"": 7}",0.39555451338669867
+M2,LogReg,0,"{""clf__C"": 0.01}",0.77406575679071
+M2,LightGBM,0,"{""clf__min_child_samples"": 20, ""clf__n_estimators"": 100, ""clf__num_leaves"": 7}",0.7724443197886207
+M4,LogReg,0,"{""clf__C"": 0.01}",0.7746488449578899
+M4,LightGBM,0,"{""clf__min_child_samples"": 10, ""clf__n_estimators"": 400, ""clf__num_leaves"": 31}",0.7838182905259213
+M1,LogReg,1,"{""clf__C"": 0.1}",0.4400654229219501
+M1,LightGBM,1,"{""clf__min_child_samples"": 20, ""clf__n_estimators"": 100, ""clf__num_leaves"": 15}",0.39927465635279313
+M2,LogReg,1,"{""clf__C"": 0.1}",0.7821773612687203
+M2,LightGBM,1,"{""clf__min_child_samples"": 20, ""clf__n_estimators"": 100, ""clf__num_leaves"": 15}",0.7849693161994454
+M4,LogReg,1,"{""clf__C"": 0.1}",0.785106674138404
+M4,LightGBM,1,"{""clf__min_child_samples"": 20, ""clf__n_estimators"": 200, ""clf__num_leaves"": 15}",0.8174791310171824
+M1,LogReg,2,"{""clf__C"": 0.01}",0.40382643915918165
+M1,LightGBM,2,"{""clf__min_child_samples"": 20, ""clf__n_estimators"": 100, ""clf__num_leaves"": 7}",0.4056219840896749
+M2,LogReg,2,"{""clf__C"": 0.1}",0.7587168261286322
+M2,LightGBM,2,"{""clf__min_child_samples"": 5, ""clf__n_estimators"": 100, ""clf__num_leaves"": 31}",0.7186067726068425
+M4,LogReg,2,"{""clf__C"": 0.1}",0.7584186762901276
+M4,LightGBM,2,"{""clf__min_child_samples"": 20, ""clf__n_estimators"": 200, ""clf__num_leaves"": 15}",0.7237882451804479
+M1,LogReg,3,"{""clf__C"": 10}",0.3834760254222716
+M1,LightGBM,3,"{""clf__min_child_samples"": 20, ""clf__n_estimators"": 200, ""clf__num_leaves"": 7}",0.3248123056835936
+M2,LogReg,3,"{""clf__C"": 0.01}",0.7761254342476581
+M2,LightGBM,3,"{""clf__min_child_samples"": 10, ""clf__n_estimators"": 100, ""clf__num_leaves"": 7}",0.7693039786753527
+M4,LogReg,3,"{""clf__C"": 10}",0.7859716888124463
+M4,LightGBM,3,"{""clf__min_child_samples"": 5, ""clf__n_estimators"": 200, ""clf__num_leaves"": 7}",0.7750670078275318
+M1,LogReg,4,"{""clf__C"": 1}",0.42852310004333205
+M1,LightGBM,4,"{""clf__min_child_samples"": 20, ""clf__n_estimators"": 100, ""clf__num_leaves"": 7}",0.3613812305951441
+M2,LogReg,4,"{""clf__C"": 0.01}",0.7595955307273409
+M2,LightGBM,4,"{""clf__min_child_samples"": 20, ""clf__n_estimators"": 100, ""clf__num_leaves"": 15}",0.7229417517637978
+M4,LogReg,4,"{""clf__C"": 10}",0.7785054948070322
+M4,LightGBM,4,"{""clf__min_child_samples"": 20, ""clf__n_estimators"": 400, ""clf__num_leaves"": 7}",0.7918712049203447
