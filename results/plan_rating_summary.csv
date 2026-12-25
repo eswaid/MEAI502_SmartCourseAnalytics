@@ -1,0 +1,6 @@
+criterion,max_score,mean_A,mean_B,mean_both,weighted_kappa_quadratic,sd_both,pearson_r_totals_A_B,mean_total_TP,mean_total_FP,mean_total_TP_without_outlier,n_plans
+Specific,3,2.5,1.65,2.075,0.25,,,,,,
+Evidence-backed,3,2.8,2.6,2.7,0.7368421052631579,,,,,,
+Feasible,3,2.75,2.35,2.55,0.5744680851063829,,,,,,
+Well prioritised,3,2.85,2.15,2.5,0.4795539033457249,,,,,,
+Total,12,10.9,8.75,9.825,,2.369071548096427,0.8004494588642319,9.3,10.35,10.333333333333334,20.0

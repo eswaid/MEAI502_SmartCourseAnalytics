@@ -1,0 +1,15 @@
+scope,label,n,kappa,raw_agreement,note
+all_101,Course,101,0.4170834936514044,0.7029702970297029,presence (0/1) per sentence
+all_101,Instructor,101,0.5218306154655445,0.9108910891089109,presence (0/1) per sentence
+all_101,Assessment,101,0.7349081364829397,0.9504950495049505,presence (0/1) per sentence
+all_101,Technology,101,0.41557075223566553,0.8910891089108911,presence (0/1) per sentence
+all_101,Workload,101,-0.03178206583427934,0.9108910891089109,presence (0/1) per sentence
+all_101,General,101,0.3331866197183099,0.7029702970297029,presence (0/1) per sentence
+all_101,Sentiment,55,0.55071477195371,0.7818181818181819,aspect-sentence pairs that both annotators mark present
+last_50,Course,50,0.6,0.8,presence (0/1) per sentence
+last_50,Instructor,50,0.6105919003115265,0.9,presence (0/1) per sentence
+last_50,Assessment,50,0.736842105263158,0.94,presence (0/1) per sentence
+last_50,Technology,50,0.5633187772925764,0.92,presence (0/1) per sentence
+last_50,Workload,50,-0.03305785123966953,0.9,presence (0/1) per sentence
+last_50,General,50,0.7247706422018348,0.88,presence (0/1) per sentence
+last_50,Sentiment,32,0.5789473684210527,0.78125,aspect-sentence pairs that both annotators mark present

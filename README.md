@@ -53,6 +53,8 @@ M3 LightGBM, the model behind the plans, flagged 120 of 463 courses (out-of-fold
 
 **The hypothesis is not supported.** Aspect features add no reliable gain over early star ratings with any of the three learners. A simple threshold on the early mean rating (M0) does about as well as the learned models. Low-rated courses do get a clearly higher share of negative comments on every aspect, so the aspects remain useful for explaining a warning and writing a plan, but not for making the prediction better.
 
+**Robustness (Notebook 11, secondary).** Across 10 repeated splits H1 still fails (at most 2 of 10 splits pass for any learner); random forest shows a small gain (+0.029 PR-AUC), part of which a placebo with shuffled aspect columns also produces. See `results/robust_summary.csv`.
+
 ## Data
 
 The data files are **not** in this repository, because they contain review text and reviewer names. Download them from Kaggle:
@@ -129,15 +131,18 @@ Files are in `data/interim/` unless noted. Each notebook starts with a full list
 | 11 | `09_RF_Cost_Errors` | Steps 2 to 10, `gold_final.csv` | `rf_*.csv`, `cost_classical_first20.csv`, `error_analysis_first20.md` |
 | 12 | `10_Cost_Deep` | Steps 7 and 8 | `cost_deep_first20.csv` |
 | 13 | `09b_Followups` | Steps 4, 11 and 12 | `cost_deep_first20_v2.csv`, `error_analysis_first20_v2.md`, `rf_comparisons_first20.csv` |
+| 14 | `11_Robustness` (secondary: 10 repeated splits and a placebo; about 28 min per seed) | Steps 2, 3, 4, 9 and 11 | `robust_results_by_fold.csv`, `robust_comparisons_by_seed.csv`, `robust_summary.csv` |
 
 ## Repository layout
 
 ```
 configs/      config.yaml, all shared settings
 data/splits/  course-level folds and labels (no review text)
-notebooks/    Notebooks 01 to 10, with saved outputs
+notebooks/    Notebooks 01 to 11, with saved outputs
 src/          text_utils.py (sentence splitter), helpers.py (saving, threshold, metrics)
-results/      metric tables, error analysis, blinded plans and their ratings
+results/      metric tables, robustness results, aggregate tables behind the paper's numbers,
+              error analysis, blinded plans and their ratings (no review text, no names)
+docs/         project website (index.html) and the paper (paper.pdf)
 ```
 
 The notebooks import `src/text_utils.py`. They define the other helpers inline; `src/helpers.py` is a documented copy for reference. Some notebooks mention `CLAUDE.md` and `REPRODUCIBILITY.md`. These are internal notes that are not included; this README covers the same setup steps.
@@ -163,4 +168,4 @@ Supervisor: Dr. Naila Marir, Effat University.
 
 ## Links
 
-Paper: _to be added_ | Slides: _to be added_ | Website: https://eswaid.github.io/MEAI502_SmartCourseAnalytics/
+Paper: [docs/paper.pdf](docs/paper.pdf) | Slides: _to be added_ | Website: https://eswaid.github.io/MEAI502_SmartCourseAnalytics/

@@ -1,0 +1,25 @@
+item,count,source
+D1 rows (raw),1454711.0,Notebook 01 audit
+Exact duplicates removed,934764.0,Notebook 01 audit
+Reviews after removing duplicates,519947.0,eda_language_text_quality_summary.csv
+English reviews,405118.0,eda_language_text_quality_summary.csv
+Other-language reviews,49023.0,eda_language_text_quality_summary.csv
+Short reviews (under 3 words),65713.0,eda_language_text_quality_summary.csv
+Placeholder reviews,92.0,eda_language_text_quality_summary.csv
+Empty reviews,1.0,eda_language_text_quality_summary.csv
+D1 listed courses,623.0,D1_D2_join_audit_summary.csv
+D1 courses matched to D2,548.0,D1_D2_join_audit_summary.csv
+D2 course records,8370.0,D1_D2_join_audit_summary.csv
+Courses with at least 40 English reviews,521.0,course_split_label_first20.csv
+English reviews in the 521 eligible courses,403955.0,course_split_label_first20.csv
+Low-rated among the 521 eligible courses,131.0,course_split_label_first20.csv
+Modelling courses (matched to D2),463.0,course_split_label_first20.csv
+Reviews in modelling courses,372752.0,course_split_label_first20.csv
+Early-window reviews (first 20%),74374.0,review_split_assignment_first20.csv
+Later-window reviews (label only),298378.0,review_split_assignment_first20.csv
+Early-window sentences,148993.0,model1_aspect_predictions_first20_v2.csv
+Low-rated modelling courses,115.0,course_split_label_first20.csv
+Median early reviews per course,72.0,course_split_label_first20.csv
+Minimum early reviews per course,8.0,course_split_label_first20.csv
+"Low-rated cut-off (25th percentile of later mean, 521 courses)",4.5417,label_cutoff_summary_first20.csv
+Share low-rated in modelling courses,0.2484,label_cutoff_summary_first20.csv

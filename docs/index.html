@@ -58,7 +58,6 @@ th,td{padding:9px 5px;font-size:.88rem} thead th{white-space:normal;vertical-ali
   <p>Supervisor: Dr. Naila Marir</p>
   <p>Effat University, MEAI 502, Fall 2026</p>
   <nav class="btns" aria-label="Project links">
-    <!-- NOTE: the paper PDF will be added later. Save it as docs/paper.pdf and this link will work. -->
     <a href="paper.pdf">Paper</a>
     <a href="https://github.com/eswaid/MEAI502_SmartCourseAnalytics">Code</a>
     <!-- NOTE: the slides PDF will be added later. Save it as docs/slides.pdf and this link will work. -->
@@ -140,14 +139,15 @@ th,td{padding:9px 5px;font-size:.88rem} thead th{white-space:normal;vertical-ali
     </div>
     <div class="rule">
       <h3>Pre-set rule: M3 fails all comparisons</h3>
-      <p>Before seeing the results, we fixed a minimum PR-AUC gain and a minimum number of folds won for M3 to count as better. M3 does not meet the rule against M2, M4 or M0 with any of the three learners.</p>
+      <p>H1 rule, fixed before seeing the results: M3 counts as better than M2 only if its mean gain is at least 0.02 PR-AUC and it wins at least 4 of 5 folds, for a given learner. M3 does not meet the rule against M2, M4 or M0 with any of the three learners.</p>
       <p>Mean gain of M3 over M2: LogReg +0.005 (3 of 5 folds won), LightGBM −0.008 (2 of 5 folds won), Random Forest +0.015 (3 of 5 folds won).</p>
+      <p>Across 10 repeated splits H1 still fails (at most 2 of 10 splits pass); random forest shows a small gain, part of which a placebo also produces.</p>
     </div>
   </section>
 
   <section>
     <h2>Main finding</h2>
-    <p>Early star ratings dominate the prediction: a simple threshold on the early mean rating (M0, 0.781) performs about as well as the learned models that use early ratings. Adding aspect features to metadata and early ratings gives no reliable predictive gain, so our hypothesis is not supported. Aspects are still useful for explaining why a course was flagged and for driving its enhancement plan, and two raters scored 20 plans at an average of 9.82 out of 12.</p>
+    <p>Early star ratings dominate the prediction: a simple threshold on the early mean rating (M0, 0.781) performs about as well as the learned models that use early ratings. Adding aspect features to metadata and early ratings gives no reliable predictive gain, so our hypothesis is not supported. Aspects are still useful for explaining why a course was flagged and for driving its enhancement plan, and two raters scored 20 plans at an average of 9.8 out of 12.</p>
   </section>
 
   <section class="two">

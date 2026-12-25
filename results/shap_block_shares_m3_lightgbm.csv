@@ -1,0 +1,5 @@
+block,sum_mean_abs_shap,share,label
+early_rating,2.811797900122963,0.576116977364407,Early ratings
+aspect_m,1.027876968977126,0.2106045290252524,Mention rates m_a
+metadata,0.6171996215273516,0.12645972186309834,Metadata
+aspect_s,0.4237279054106772,0.0868187717472423,Negative shares s_a
